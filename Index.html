@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nissan Maharjan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #1e1e1e;
+      --accent: #c8ff00;
+      --text: #e8e8e8;
+      --muted: #555;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-display); overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      pointer-events: none; z-index: 999; opacity: 0.35;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 3rem; backdrop-filter: blur(20px);
+      background: rgba(10,10,10,0.75); border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-size: 1rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 3rem 4rem; position: relative; overflow: hidden; }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px; opacity: 0.4;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-glow {
+      position: absolute; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(200,255,0,0.07) 0%, transparent 70%);
+      top: 10%; left: 55%; transform: translate(-50%,-10%); pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    .hero-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.7rem; }
+    .hero-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--accent); }
+    h1 { font-size: clamp(3.5rem, 9vw, 8rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 2rem; }
+    h1 span { color: var(--accent); }
+    .hero-desc { font-family: var(--font-mono); font-size: 1rem; color: var(--muted); max-width: 480px; line-height: 1.7; margin-bottom: 3rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.9rem 2rem; border-radius: 2px; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; display: inline-block; }
+    .btn-primary { background: var(--accent); color: #000; font-weight: 500; }
+    .btn-primary:hover { background: #d8ff20; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--text); transform: translateY(-2px); }
+    .hero-stats { position: absolute; right: 3rem; bottom: 4rem; display: flex; gap: 3rem; }
+    .stat { text-align: right; }
+    .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .stat-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+    section { padding: 6rem 3rem; }
+    .section-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 200px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    #about { border-top: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+    .about-text p { font-family: var(--font-mono); font-size: 0.92rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; }
+    .about-text p strong { color: var(--text); font-weight: 400; }
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+    .skill-tag { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.4rem 0.9rem; border: 1px solid var(--border); color: var(--muted); letter-spacing: 0.05em; transition: all 0.2s; cursor: default; }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+    .about-card { background: var(--surface); border: 1px solid var(--border); padding: 2rem; position: relative; }
+    .about-card::before { content: ''; position: absolute; top: -1px; left: 2rem; right: 2rem; height: 2px; background: var(--accent); }
+    .profile-placeholder { width: 100%; aspect-ratio: 1/1; background: linear-gradient(135deg, #111 0%, #1a1a1a 100%); display: flex; align-items: center; justify-content: center; font-size: 5rem; margin-bottom: 1.5rem; border: 1px solid var(--border); }
+    .about-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .about-card p { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); }
+    #projects { border-top: 1px solid var(--border); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5px; background: var(--border); }
+    .project-card { background: var(--bg); padding: 2.5rem; transition: background 0.2s; position: relative; overflow: hidden; }
+    .project-card:hover { background: var(--surface); }
+    .project-card::after { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--accent); transition: height 0.3s; }
+    .project-card:hover::after { height: 100%; }
+    .project-num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--border); letter-spacing: 0.1em; margin-bottom: 1.5rem; }
+    .project-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.8rem; }
+    .project-card p { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .project-tag { font-family: var(--font-mono); font-size: 0.68rem; padding: 0.25rem 0.7rem; background: var(--border); color: var(--muted); }
+    .project-links { display: flex; gap: 1rem; }
+    .project-link { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+    .project-link:hover { color: var(--accent); }
+    #experience { border-top: 1px solid var(--border); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+    .timeline-item { position: relative; padding: 0 0 3.5rem 2.5rem; }
+    .timeline-item::before { content: ''; position: absolute; left: -4.5px; top: 6px; width: 9px; height: 9px; border: 1px solid var(--accent); background: var(--bg); }
+    .timeline-date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .timeline-role { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .timeline-company { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+    .timeline-desc { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); line-height: 1.7; max-width: 600px; }
+    #contact { border-top: 1px solid var(--border); text-align: center; }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+    .contact-inner h2 { margin-bottom: 1rem; }
+    .contact-inner p { font-family: var(--font-mono); font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-bottom: 2.5rem; }
+    .contact-email { font-size: clamp(1rem, 3vw, 1.8rem); font-weight: 700; color: var(--accent); text-decoration: none; border-bottom: 2px solid transparent; transition: border-color 0.2s; }
+    .contact-email:hover { border-color: var(--accent); }
+    .socials { display: flex; justify-content: center; gap: 1.5rem; margin-top: 3rem; flex-wrap: wrap; }
+    .social-link { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .social-link:hover { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+    footer p { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+    .footer-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+    @media(max-width:768px){
+      nav{padding:1rem 1.5rem} .nav-links{gap:1.5rem}
+      #hero{padding:7rem 1.5rem 8rem}
+      .hero-stats{position:static;margin-top:3rem;justify-content:flex-start}
+      section{padding:4rem 1.5rem}
+      .about-grid{grid-template-columns:1fr;gap:3rem}
+      footer{flex-direction:column;gap:1rem;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">NM</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Available for work</div>
+      <h1>Nissan<br/><span>Maharjan</span></h1>
+      <p class="hero-desc">Full-stack developer & designer crafting clean, purposeful digital experiences. Turning ideas into fast, elegant, and scalable products.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Projects</div></div>
+      <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years Exp</div></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-label">01 — About</div>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <h2>Who I Am</h2>
+        <p>Hi, I'm <strong>Nissan Maharjan</strong> — a developer with a passion for building things that look great and work even better.</p>
+        <p>I enjoy working across the full stack, from designing pixel-perfect UIs to architecting backend systems. I believe that <strong>good software is invisible</strong> — it just works.</p>
+        <p>When I'm not coding, I'm exploring new technologies, contributing to open-source, or experimenting with side projects.</p>
+        <div class="skills-grid">
+          <span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">React</span><span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Python</span><span class="skill-tag">Next.js</span>
+          <span class="skill-tag">PostgreSQL</span><span class="skill-tag">Docker</span>
+          <span class="skill-tag">Git</span><span class="skill-tag">Figma</span>
+          <span class="skill-tag">REST APIs</span><span class="skill-tag">GraphQL</span>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="about-card">
+          <div class="profile-placeholder">👨‍💻</div>
+          <h3>Nissan Maharjan</h3>
+          <p>Full-Stack Developer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-label">02 — Projects</div>
+    <h2 style="margin-bottom:2.5rem">Selected Work</h2>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-num">001</div>
+        <h3>DevFlow</h3>
+        <p>A collaborative project management tool for developers with real-time updates, Kanban boards, and GitHub integration.</p>
+        <div class="project-tags"><span class="project-tag">React</span><span class="project-tag">Node.js</span><span class="project-tag">Socket.io</span><span class="project-tag">MongoDB</span></div>
+        <div class="project-links"><a href="#" class="project-link">⌥ GitHub</a><a href="#" class="project-link">↗ Live Demo</a></div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-num">002</div>
+        <h3>SnapStore</h3>
+        <p>A full-featured e-commerce platform with product search, cart, payment integration, and an admin dashboard.</p>
+        <div class="project-tags"><span class="project-tag">Next.js</span><span class="project-tag">TypeScript</span><span class="project-tag">Stripe</span><span class="project-tag">PostgreSQL</span></div>
+        <div class="project-links"><a href="#" class="project-link">⌥ GitHub</a><a href="#" class="project-link">↗ Live Demo</a></div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-num">003</div>
+        <h3>WeatherLens</h3>
+        <p>A minimalist weather app with location detection, 7-day forecast, and beautiful data visualizations using D3.</p>
+        <div class="project-tags"><span class="project-tag">React</span><span class="project-tag">D3.js</span><span class="project-tag">OpenWeather API</span></div>
+        <div class="project-links"><a href="#" class="project-link">⌥ GitHub</a><a href="#" class="project-link">↗ Live Demo</a></div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-num">004</div>
+        <h3>NoteSync</h3>
+        <p>A markdown note-taking app with real-time sync, tags, full-text search, and offline support via PWA.</p>
+        <div class="project-tags"><span class="project-tag">Vue.js</span><span class="project-tag">Firebase</span><span class="project-tag">PWA</span><span class="project-tag">IndexedDB</span></div>
+        <div class="project-links"><a href="#" class="project-link">⌥ GitHub</a><a href="#" class="project-link">↗ Live Demo</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-label">03 — Experience</div>
+    <h2 style="margin-bottom:3rem">Work History</h2>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-date">2023 — Present</div>
+        <div class="timeline-role">Frontend Developer</div>
+        <div class="timeline-company">TechCorp · Full-time</div>
+        <div class="timeline-desc">Building and maintaining production React applications. Led migration from legacy codebase to TypeScript, reducing bugs by 40%.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-date">2022 — 2023</div>
+        <div class="timeline-role">Junior Developer</div>
+        <div class="timeline-company">StartupXYZ · Full-time</div>
+        <div class="timeline-desc">Developed RESTful APIs with Node.js and Express. Integrated Stripe, Twilio, and AWS S3.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-date">2021 — 2022</div>
+        <div class="timeline-role">Freelance Developer</div>
+        <div class="timeline-company">Self-employed · Remote</div>
+        <div class="timeline-desc">Delivered 10+ client projects including landing pages, web apps, and e-commerce sites.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-label" style="justify-content:center">04 — Contact</div>
+      <h2>Let's Work Together</h2>
+      <p>Have a project in mind or just want to chat? My inbox is always open!</p>
+      <a href="mailto:nissan.maharjan@email.com" class="contact-email">nissan.maharjan@email.com</a>
+      <div class="socials">
+        <a href="https://github.com/nissanmaharjan" class="social-link" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/in/nissanmaharjan" class="social-link" target="_blank">LinkedIn</a>
+        <a href="https://twitter.com/nissanmaharjan" class="social-link" target="_blank">Twitter</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2024 Nissan Maharjan — Designed & Built with ♥</p>
+    <div class="footer-dot"></div>
+    <p>nissanmaharjan.github.io</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
